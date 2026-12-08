@@ -1,0 +1,12 @@
+export { LegalNewsPage } from './components/LegalNewsPage';
+export { LegalNewsDetailPage } from './components/LegalNewsDetailPage';
+export { LegalNewsHeader } from './components/LegalNewsHeader';
+export { LegalNewsList } from './components/LegalNewsList';
+export { LegalNewsItem } from './components/LegalNewsItem';
+export { LegalNewsCategoryBadge } from './components/LegalNewsCategoryBadge';
+export { LegalNewsMetadata } from './components/LegalNewsMetadata';
+export { LegalNewsSidebar } from './components/LegalNewsSidebar';
+export { LegalNewsSearch } from './components/LegalNewsSearch';
+export { LegalNewsRecentPosts } from './components/LegalNewsRecentPosts';
+export { LegalNewsArchives } from './components/LegalNewsArchives';
+export { LegalNewsPagination } from './components/LegalNewsPagination';

@@ -1,0 +1,8 @@
+/*
+ * Centralized Ant Design structural overrides.
+ * Prefer theme.config.ts tokens first; place only unavoidable layout/CSS overrides here.
+ */
+
+.ant-layout {
+  background: var(--color-bg-base);
+}

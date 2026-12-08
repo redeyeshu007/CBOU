@@ -1,0 +1,6 @@
+.siteHeader {
+  position: relative;
+  width: 100%;
+  z-index: 90;
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,569 @@
+.section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 20px 0 72px;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 24% 51% 25%;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Left Column: Recent News Auto-Scrolling Panel */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sectionHeader {
+  position: relative;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.sectionHeading {
+  margin: 0;
+  color: #202633;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.accentBar {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 136px;
+  height: 3px;
+  background-color: #f04478;
+}
+
+.tickerViewport {
+  position: relative;
+  height: 676px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.tickerViewport::-webkit-scrollbar {
+  display: none;
+}
+
+.tickerTrack {
+  display: flex;
+  flex-direction: column;
+  animation: cbouVerticalNewsScroll 44s linear infinite;
+  will-change: transform;
+}
+
+.tickerViewport:hover .tickerTrack,
+.tickerViewport:focus-within .tickerTrack {
+  animation-play-state: paused;
+}
+
+.tickerGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.newsItem {
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.newsHeadlineLink {
+  display: block;
+  color: #202633;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.42;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: color 150ms ease;
+}
+
+.newsHeadlineLink:hover,
+.newsHeadlineLink:focus-visible {
+  color: #9f131b;
+}
+
+.newsMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #777777;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.metaDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: #f04478;
+  flex-shrink: 0;
+}
+
+@keyframes cbouVerticalNewsScroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+/* Centre Column: Featured News + Two Secondary Cards */
+.centreCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.featuredCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 472px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #1f242d;
+  text-decoration: none;
+}
+
+.featuredImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featuredCard:hover .featuredImage,
+.featuredCard:focus-visible .featuredImage {
+  transform: scale(1.03);
+}
+
+.featuredOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 22, 30, 0.42) 0%,
+    rgba(18, 22, 30, 0.62) 55%,
+    rgba(14, 18, 24, 0.84) 100%
+  );
+  transition: background 250ms ease;
+}
+
+.featuredContent {
+  position: relative;
+  z-index: 2;
+  padding: 28px 36px;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.categoryBadge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background-color: #f04478;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.featuredHeadline {
+  margin: 0 0 12px 0;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+.featuredDescription {
+  margin: 0 0 16px 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14.5px;
+  line-height: 1.5;
+  max-width: 520px;
+}
+
+.featuredFooter {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.featuredReadMore {
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.secondaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.secondaryCard {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 248px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #1f242d;
+  text-decoration: none;
+}
+
+.secondaryImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.secondaryCard:hover .secondaryImage,
+.secondaryCard:focus-visible .secondaryImage {
+  transform: scale(1.04);
+}
+
+.secondaryOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 22, 30, 0.16) 0%,
+    rgba(18, 22, 30, 0.6) 52%,
+    rgba(14, 18, 24, 0.88) 100%
+  );
+}
+
+.secondaryContent {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  color: #ffffff;
+  width: 100%;
+}
+
+.secondaryDate {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 6px;
+}
+
+.secondaryHeadline {
+  margin: 0 0 10px 0;
+  color: #ffffff;
+  font-size: 18.5px;
+  font-weight: 600;
+  line-height: 1.34;
+}
+
+.secondaryReadMore {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  opacity: 0.95;
+}
+
+.secondaryCard:hover .secondaryReadMore {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Right Column: CBOU Promotional Brand Banner */
+.rightCol {
+  display: flex;
+  min-width: 0;
+}
+
+.promoBanner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 740px;
+  padding: 28px 20px 24px;
+  border-radius: 6px;
+  background-color: #9f131b;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  overflow: hidden;
+  transition: background-color 200ms ease;
+}
+
+.promoBanner:hover {
+  background-color: #921118;
+}
+
+.promoBrandBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.promoLogo {
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.promoOrgName {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.promoRegd {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.promoMessageBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.promoOutlineLarge {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff;
+}
+
+.promoSolidMiddle {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.promoOutlineXL {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 2.5px #ffffff;
+}
+
+.promoVisualWrapper {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.promoVisualImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1360px) {
+  .container {
+    padding: 0 40px;
+  }
+
+  .layoutGrid {
+    grid-template-columns: 25% 50% 25%;
+    gap: 20px;
+  }
+
+  .featuredHeadline {
+    font-size: 28px;
+  }
+
+  .promoOutlineLarge {
+    font-size: 46px;
+  }
+
+  .promoOutlineXL {
+    font-size: 60px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .container {
+    padding: 0 32px;
+  }
+
+  .layoutGrid {
+    grid-template-columns: 32% 1fr;
+    gap: 24px;
+  }
+
+  .rightCol {
+    grid-column: 1 / -1;
+  }
+
+  .promoBanner {
+    min-height: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: 24px 32px;
+    gap: 24px;
+  }
+
+  .promoBrandBlock {
+    flex-direction: row;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .promoLogo {
+    width: 84px;
+    height: 84px;
+    margin-bottom: 0;
+  }
+
+  .promoMessageBlock {
+    margin: 0;
+  }
+
+  .promoOutlineLarge {
+    font-size: 36px;
+  }
+
+  .promoSolidMiddle {
+    font-size: 18px;
+  }
+
+  .promoOutlineXL {
+    font-size: 44px;
+  }
+
+  .promoVisualWrapper {
+    width: 116px;
+    height: 116px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 12px 0 48px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .layoutGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .sectionHeading {
+    font-size: 24px;
+  }
+
+  .tickerViewport {
+    height: 360px;
+  }
+
+  .featuredCard {
+    height: 360px;
+  }
+
+  .featuredContent {
+    padding: 20px;
+  }
+
+  .featuredHeadline {
+    font-size: 22px;
+  }
+
+  .featuredDescription {
+    font-size: 13.5px;
+  }
+
+  .secondaryGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .secondaryCard {
+    height: 220px;
+  }
+
+  .promoBanner {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .promoBrandBlock {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .promoVisualWrapper {
+    width: 132px;
+    height: 132px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack {
+    animation: none;
+    will-change: auto;
+  }
+
+  .tickerDuplicateGroup {
+    display: none;
+  }
+
+  .featuredImage,
+  .secondaryImage,
+  .newsHeadlineLink,
+  .promoBanner {
+    transition: none;
+  }
+}

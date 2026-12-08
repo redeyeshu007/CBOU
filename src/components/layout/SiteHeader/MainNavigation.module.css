@@ -1,0 +1,486 @@
+.navBar {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  z-index: 100;
+}
+
+.inner {
+  max-width: 1280px;
+  height: 62px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.desktopList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 2px;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.navLink,
+.navTrigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #202124;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.navLink:hover,
+.navTrigger:hover,
+.navItemOpen > .navTrigger {
+  color: #9f131b;
+}
+
+.navItemActive > .navLink,
+.navItemActive > .navTrigger {
+  color: #9f131b;
+  font-weight: 600;
+}
+
+.navItemActive > .navLink::after,
+.navItemActive > .navTrigger::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 2px;
+  background-color: #9f131b;
+}
+
+.chevron {
+  font-size: 10px;
+  color: #666666;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.navItemOpen .chevron {
+  transform: rotate(180deg);
+  color: #9f131b;
+}
+
+.dropdownPanel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 280px;
+  padding: 6px 8px 8px;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-top: 2px solid #9f131b;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 12px 28px rgba(32, 33, 36, 0.1);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 200ms;
+}
+
+.dropdownPanelOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.dropdownHeader {
+  padding: 6px 12px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #666666;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dropdownList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdownRow + .dropdownRow {
+  border-top: 1px solid #f7f7f7;
+}
+
+.dropdownLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 5px;
+  color: #202124;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.dropdownLinkInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropdownDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #d9d9d9;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.dropdownArrow {
+  font-size: 10px;
+  color: #9f131b;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.dropdownLink:hover,
+.dropdownLink:focus-visible {
+  background-color: #fff3f1;
+  color: #9f131b;
+}
+
+.dropdownLink:hover .dropdownDot,
+.dropdownLink:focus-visible .dropdownDot,
+.dropdownLinkActive .dropdownDot {
+  background-color: #9f131b;
+  transform: scale(1.25);
+}
+
+.dropdownLink:hover .dropdownArrow,
+.dropdownLink:focus-visible .dropdownArrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.dropdownLinkActive {
+  background-color: #fff3f1;
+  color: #9f131b;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.inlineSearchForm {
+  display: flex;
+  align-items: center;
+  width: 196px;
+  height: 36px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background-color: #ffffff;
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.inlineSearchForm:focus-within {
+  border-color: #9f131b;
+}
+
+.inlineSearchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #202124;
+}
+
+.inlineSearchInput::placeholder {
+  color: #666666;
+}
+
+.inlineSearchInput:focus {
+  outline: none;
+}
+
+.inlineSearchBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #666666;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.inlineSearchBtn:hover {
+  color: #9f131b;
+  background-color: #fff3f1;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #202124;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.iconButton:hover {
+  background-color: #fff3f1;
+  color: #9f131b;
+}
+
+.iconButtonActive {
+  background-color: #fff3f1;
+  color: #9f131b;
+  border-color: #e5e5e5;
+}
+
+.mobileMenuButton,
+.mobileSearchButton {
+  display: none;
+}
+
+.mobileBrandLabel {
+  display: none;
+}
+
+.searchPanel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 6px 16px rgba(32, 33, 36, 0.06);
+  z-index: 150;
+}
+
+.searchPanelInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #202124;
+  background-color: #ffffff;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #9f131b;
+}
+
+.searchSubmit {
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #9f131b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.searchSubmit:hover {
+  background-color: #841016;
+}
+
+/* Mobile Drawer Styles */
+.drawerList {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerRow {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.drawerLink,
+.drawerGroupTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 4px;
+  border: 0;
+  background: transparent;
+  color: #202124;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.drawerLinkActive,
+.drawerGroupTriggerActive {
+  color: #9f131b;
+}
+
+.drawerSubList {
+  list-style: none;
+  margin: 0 0 8px 0;
+  padding: 4px 0 4px 12px;
+  border-left: 2px solid #e5e5e5;
+}
+
+.drawerSubLink {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: #666666;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.drawerSubLink:hover,
+.drawerSubLinkActive {
+  background-color: #fff3f1;
+  color: #9f131b;
+}
+
+@media (max-width: 1240px) {
+  .navLink,
+  .navTrigger {
+    padding: 0 7px;
+    font-size: 13.5px;
+  }
+
+  .inlineSearchForm {
+    width: 164px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .inner {
+    height: 54px;
+    padding: 0 16px;
+  }
+
+  .desktopList {
+    display: none;
+  }
+
+  .inlineSearchForm {
+    display: none;
+  }
+
+  .mobileMenuButton,
+  .mobileSearchButton {
+    display: inline-flex;
+  }
+
+  .mobileBrandLabel {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #202124;
+    text-transform: uppercase;
+  }
+
+  .searchPanelInner {
+    padding: 12px 16px;
+  }
+
+  .searchForm {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .navTrigger,
+  .chevron,
+  .dropdownPanel,
+  .dropdownLink,
+  .iconButton,
+  .searchSubmit {
+    transition: none;
+  }
+}

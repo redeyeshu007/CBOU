@@ -1,0 +1,141 @@
+.masthead {
+  width: 100%;
+  background-color: #9f131b;
+  color: #ffffff;
+}
+
+.inner {
+  max-width: 1280px;
+  min-height: 192px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.identityGroup {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logoImage {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  display: block;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.orgName {
+  margin: 0;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.regd {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bannerWrapper {
+  position: relative;
+  flex: 0 1 560px;
+  width: 100%;
+  aspect-ratio: 4 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: #870f16;
+}
+
+.bannerImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 1199px) {
+  .inner {
+    min-height: 176px;
+    gap: 20px;
+  }
+
+  .logoImage {
+    width: 96px;
+    height: 96px;
+  }
+
+  .orgName {
+    font-size: 26px;
+    line-height: 1.18;
+  }
+
+  .bannerWrapper {
+    flex: 0 1 420px;
+  }
+}
+
+@media (max-width: 991px) {
+  .inner {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding: 18px 20px;
+    gap: 16px;
+  }
+
+  .bannerWrapper {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 575px) {
+  .inner {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .identityGroup {
+    gap: 12px;
+  }
+
+  .logoImage {
+    width: 72px;
+    height: 72px;
+  }
+
+  .orgName {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .regd {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+}

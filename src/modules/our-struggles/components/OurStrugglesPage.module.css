@@ -1,0 +1,512 @@
+.pageWrapper {
+  width: 100%;
+  background-color: #ffffff;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+/* Page Intro */
+.introBand {
+  padding: 40px 0 32px;
+  background-color: #ffffff;
+}
+
+.introHeader {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.introTextWrap {
+  max-width: 780px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #9f131b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pageTitle {
+  margin: 0 0 10px 0;
+  color: #202633;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pageDescription {
+  margin: 0;
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.archiveStamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid #e5e5e5;
+  border-left: 3px solid #9f131b;
+  background-color: #f7f7f7;
+  color: #202633;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.accentBar {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 175px;
+  height: 3px;
+  background-color: #9f131b;
+}
+
+/* Historical Introduction Band */
+.historyIntroBand {
+  background-color: #f7f7f7;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 48px 0;
+}
+
+.historyIntroHeading {
+  margin: 0 0 24px 0;
+  color: #202633;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.historyIntroGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.historyIntroBlock {
+  padding-left: 16px;
+  border-left: 3px solid #9f131b;
+}
+
+.historyLead {
+  display: block;
+  margin-bottom: 6px;
+  color: #9f131b;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.historyText {
+  margin: 0;
+  color: #444b57;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* Alternating Center-Axis Vertical Timeline */
+.timelineBand {
+  padding: 60px 0;
+  background-color: #ffffff;
+}
+
+.sectionHeader {
+  position: relative;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 12px;
+  margin-bottom: 44px;
+}
+
+.sectionHeading {
+  margin: 0;
+  color: #202633;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sectionAccent {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 120px;
+  height: 3px;
+  background-color: #9f131b;
+}
+
+.timelineContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.timelineContainer::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #e5e5e5;
+  transform: translateX(-50%);
+}
+
+.timelineRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  align-items: start;
+}
+
+.timelineMarkerCell {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.timelineDot {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #9f131b;
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 0 2px #9f131b;
+  z-index: 2;
+}
+
+.timelineContent {
+  padding: 24px 28px;
+  border: 1px solid #e5e5e5;
+  border-top: 3px solid #9f131b;
+  background-color: #ffffff;
+}
+
+.timelineDate {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #9f131b;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.timelineTitle {
+  margin: 0 0 8px 0;
+  color: #202633;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.timelineDesc {
+  margin: 0;
+  color: #555555;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.timelineMedia {
+  padding-top: 6px;
+}
+
+.timelineFigure {
+  margin: 0;
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+  background-color: #f7f7f7;
+}
+
+.timelineImageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.coverImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.timelineCaption {
+  padding: 10px 14px;
+  color: #666666;
+  font-size: 12.5px;
+  font-weight: 500;
+  border-top: 1px solid #e5e5e5;
+  background-color: #ffffff;
+}
+
+/* Featured Historical Moment */
+.featuredBand {
+  width: 100%;
+  background-color: #9f131b;
+  color: #ffffff;
+  padding: 52px 0;
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.featuredEyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.featuredHeading {
+  margin: 0 0 12px 0;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.featuredStatement {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.featuredImageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  background-color: #841016;
+}
+
+/* Struggle Highlights */
+.highlightsBand {
+  padding: 56px 0;
+  background-color: #f7f7f7;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.highlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.highlightItem {
+  padding: 22px 20px;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-left: 3px solid #9f131b;
+}
+
+.highlightIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: #fff3f1;
+  color: #9f131b;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.highlightTitle {
+  margin: 0 0 6px 0;
+  color: #202633;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.highlightDesc {
+  margin: 0;
+  color: #666666;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Historical Archive */
+.archiveBand {
+  padding: 56px 0 80px;
+  background-color: #ffffff;
+}
+
+.archiveGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.archiveCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  border: 1px solid #e5e5e5;
+  background-color: #ffffff;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.archiveCard:hover,
+.archiveCard:focus-visible {
+  border-color: #9f131b;
+  background-color: #fffafa;
+}
+
+.archiveCategory {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: #9f131b;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.archiveTitle {
+  margin: 0 0 4px 0;
+  color: #202633;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.archiveDesc {
+  margin: 0;
+  color: #666666;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.archiveArrow {
+  font-size: 16px;
+  color: #9f131b;
+  flex-shrink: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1199px) {
+  .container {
+    padding: 0 32px;
+  }
+
+  .highlightsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featuredGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 991px) {
+  .historyIntroGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .timelineContainer::before {
+    left: 10px;
+    transform: none;
+  }
+
+  .timelineRow {
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+  }
+
+  .timelineMarkerCell {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: flex-start;
+    padding-left: 2px;
+  }
+
+  .timelineContent {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .timelineMedia {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .introBand {
+    padding: 28px 0;
+  }
+
+  .introHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .pageTitle {
+    font-size: 28px;
+  }
+
+  .historyIntroHeading,
+  .sectionHeading {
+    font-size: 23px;
+  }
+
+  .timelineDate {
+    font-size: 24px;
+  }
+
+  .timelineContent {
+    padding: 18px;
+  }
+
+  .featuredHeading {
+    font-size: 24px;
+  }
+
+  .highlightsGrid,
+  .archiveGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archiveCard {
+    transition: none;
+  }
+}
