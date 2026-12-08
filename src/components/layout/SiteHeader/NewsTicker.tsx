@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ThunderboltFilled } from '@ant-design/icons';
-import { UNION_IDENTITY } from '@/constants/navigation.constants';
 import { NEWS_TICKER_ITEMS } from '@/data/ticker.data';
+import { JoinWithUsButton } from './JoinWithUsButton';
 import styles from './NewsTicker.module.css';
 
 function TickerGroup({ isDuplicate = false }: { isDuplicate?: boolean }) {
@@ -46,9 +46,7 @@ export function NewsTicker() {
           </div>
         </div>
 
-        <Link href={UNION_IDENTITY.contactHref} className={styles.contactBtn}>
-          {UNION_IDENTITY.contactLabel}
-        </Link>
+        <JoinWithUsButton />
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 export { SiteHeader } from './SiteHeader';
 export { NewsTicker } from './NewsTicker';
+export { JoinWithUsButton } from './JoinWithUsButton';
 export { BrandMasthead } from './BrandMasthead';
 export { UnionLogo } from './UnionLogo';
 export { UnionBanner } from './UnionBanner';
