@@ -1,0 +1,165 @@
+.wrapper {
+  width: 100%;
+}
+
+.heroBanner {
+  position: relative;
+  width: 100%;
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #6b0d13;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(120, 16, 22, 0.72);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.heroTitle {
+  margin: 0;
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* 5-Tile Colored Palette Strip */
+.paletteStrip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+}
+
+.paletteTile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 104px;
+  padding: 20px 18px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.paletteTile:hover,
+.paletteTile:focus-visible {
+  filter: brightness(0.94);
+  color: #ffffff;
+}
+
+.tileAbout {
+  background-color: #e14c3d;
+}
+
+.tileAchievements {
+  background-color: #f37d41;
+}
+
+.tileOppose {
+  background-color: #f6b72b;
+}
+
+.tileDemand {
+  background-color: #66b8fa;
+}
+
+.tileStruggles {
+  background-color: #ec4c7a;
+}
+
+.iconCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 19px;
+  flex-shrink: 0;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.paletteTile:hover .iconCircle {
+  transform: scale(1.06);
+  background-color: rgba(255, 255, 255, 0.34);
+}
+
+.tileLabel {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@media (max-width: 1199px) {
+  .paletteStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .heroTitle {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  .heroBanner {
+    min-height: 180px;
+  }
+
+  .heroTitle {
+    font-size: 23px;
+  }
+
+  .paletteStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .paletteTile {
+    justify-content: flex-start;
+    min-height: 84px;
+    padding: 16px;
+  }
+
+  .paletteTile:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .paletteStrip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paletteTile,
+  .iconCircle {
+    transition: none;
+  }
+
+  .paletteTile:hover .iconCircle {
+    transform: none;
+  }
+}

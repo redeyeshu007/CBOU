@@ -22,13 +22,6 @@ export const MAIN_NAVIGATION_ITEMS: NavItem[] = [
     key: 'about',
     label: 'About',
     href: ROUTES.ABOUT_UNION,
-    children: [
-      { key: 'about-union', label: 'About the Union', href: ROUTES.ABOUT_UNION },
-      { key: 'achievements', label: 'Achievements', href: ROUTES.ACHIEVEMENTS },
-      { key: 'what-we-oppose', label: 'What We Oppose', href: ROUTES.WHAT_WE_OPPOSE },
-      { key: 'what-we-demand', label: 'What We Demand', href: ROUTES.WHAT_WE_DEMAND },
-      { key: 'our-struggles', label: 'Our Struggles', href: ROUTES.OUR_STRUGGLES },
-    ],
   },
   {
     key: 'leaders',

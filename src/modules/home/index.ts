@@ -1,3 +1,4 @@
+export { AboutPaletteBanner } from './components/AboutPaletteBanner';
 export { LatestPostsSection } from './components/LatestPostsSection';
 export { PostItem } from './components/PostItem';
 export { RecentNewsSection } from './components/RecentNewsSection';

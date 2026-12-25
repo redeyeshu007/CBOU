@@ -120,7 +120,7 @@ export function usePreloaderLifecycle(): PreloaderLifecycleState {
     };
   }, []);
 
-  // Lock background scroll and keyboard interaction while preloader is active; restore on exit/unmount.
+  // Lock background scroll and keyboard Tab navigation while preloader is active; restore on exit/unmount.
   useEffect(() => {
     if (!isMounted || isExiting) {
       return;
@@ -134,23 +134,17 @@ export function usePreloaderLifecycle(): PreloaderLifecycleState {
     html.style.overflow = 'hidden';
     body.style.overflow = 'hidden';
 
-    const overlayEl = overlayRef.current;
-    const siblings: Array<{ el: HTMLElement; prevInert: boolean }> = [];
-    if (overlayEl?.parentElement) {
-      for (const child of Array.from(overlayEl.parentElement.children)) {
-        if (child !== overlayEl && child instanceof HTMLElement) {
-          siblings.push({ el: child, prevInert: child.inert });
-          child.inert = true;
-        }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') {
+        event.preventDefault();
       }
-    }
+    };
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       html.style.overflow = prevHtmlOverflow;
       body.style.overflow = prevBodyOverflow;
-      for (const { el, prevInert } of siblings) {
-        el.inert = prevInert;
-      }
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isMounted, isExiting]);
 

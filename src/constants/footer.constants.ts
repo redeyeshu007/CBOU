@@ -12,6 +12,52 @@ export interface FooterNavColumn {
   links: FooterNavLink[];
 }
 
+export interface FooterFounderSlide {
+  id: string;
+  name: string;
+  years: string;
+  role: string;
+  portraitSrc?: string;
+  portraitAlt: string;
+  portraitAvailable: boolean;
+}
+
+export const FOOTER_FOUNDERS: FooterFounderSlide[] = [
+  {
+    id: 'founder-cs-subramaniam',
+    name: 'COM. C. S. SUBRAMANIAM',
+    years: '21-12-1928  –  16-11-1982',
+    role: "FORMER GENERAL SECRETARY, CANARA BANK EMPLOYEES' UNION",
+    portraitSrc: '/images/leaders/com-c-s-subramaniam.jpg',
+    portraitAlt: 'Portrait of Com. C. S. Subramaniam',
+    portraitAvailable: false,
+  },
+  {
+    id: 'founder-slot-2',
+    name: 'FOUNDING PIONEER — NAME PENDING',
+    years: 'Year – Year (Pending Official Update)',
+    role: "FOUNDING LEADER, CANARA BANK EMPLOYEES' UNION",
+    portraitAlt: 'Founding pioneer portrait placeholder',
+    portraitAvailable: false,
+  },
+  {
+    id: 'founder-slot-3',
+    name: 'PAST PRESIDENT — NAME PENDING',
+    years: 'Year – Year (Pending Official Update)',
+    role: "FORMER PRESIDENT, CANARA BANK EMPLOYEES' UNION",
+    portraitAlt: 'Past president portrait placeholder',
+    portraitAvailable: false,
+  },
+  {
+    id: 'founder-slot-4',
+    name: 'PAST GENERAL SECRETARY — NAME PENDING',
+    years: 'Year – Year (Pending Official Update)',
+    role: "FORMER GENERAL SECRETARY, CANARA BANK EMPLOYEES' UNION",
+    portraitAlt: 'Past general secretary portrait placeholder',
+    portraitAvailable: false,
+  },
+];
+
 export const FOOTER_IDENTITY = {
   logoSrc: UNION_IDENTITY.logoSrc,
   logoAlt: UNION_IDENTITY.logoAlt,
